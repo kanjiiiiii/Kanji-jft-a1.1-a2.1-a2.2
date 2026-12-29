@@ -1,0 +1,1566 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Kanji JFT A2 & Irodori-1 (15 Bab Lengkap)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    };
+  </script>
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .font-jp {
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    .perspective {
+      perspective: 1000px;
+    }
+    .flashcard-inner {
+      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-front, .flashcard-back {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-20 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <button type="button" onclick="goHome()" class="flex items-center gap-2.5 text-left group">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-jp font-bold text-lg shadow-sm group-hover:bg-indigo-700 transition">
+          漢
+        </div>
+        <div>
+          <h1 class="font-bold text-sm sm:text-base leading-tight text-slate-900 dark:text-white">Kuis Kanji JFT A2</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">Irodori-1 • 15 Bab (613 Kanji)</p>
+        </div>
+      </button>
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" type="button" onclick="toggleTheme()" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-sm" title="Ganti Tema Terang/Gelap">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: HOME / MENU ==================== -->
+    <section id="homeView" class="fade-in space-y-6">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-emerald-600 p-6 sm:p-8 text-white shadow-lg">
+        <div class="max-w-2xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold tracking-wide mb-3">
+            15 Bab Rata • 613 Kanji Lengkap • Pengecoh Cerdas
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Kuasai Seluruh Kanji JFT A2 & Irodori-1</h2>
+          <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+            Seluruh 613 kosakata Kanji dibagi rata menjadi 15 Bab agar ringan dihafal. Pilihan ganda (ABCD) dibuat terpisah antara Furigana dan Arti dengan pengecoh cerdas yang memiliki akhiran dan kategori serupa.
+          </p>
+        </div>
+      </div>
+
+      <!-- Pengaturan Kuis -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <h3 class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <span>⚙️</span> Pengaturan Sesi Kuis
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Tipe Soal -->
+          <div>
+            <label for="quizTypeSelect" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Tipe Soal</label>
+            <select id="quizTypeSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="mcq_furigana" selected>Pilihan Ganda — Tebak Furigana Saja</option>
+              <option value="mcq_meaning">Pilihan Ganda — Tebak Arti Saja</option>
+              <option value="mcq_both">Pilihan Ganda (ABCD) — Furigana & Arti Terpisah</option>
+              <option value="typing">Isian Mengetik (Hiragana / Romaji)</option>
+              <option value="mixed">Campuran (ABCD + Isian Mengetik)</option>
+            </select>
+          </div>
+          <!-- Jumlah Soal -->
+          <div>
+            <label for="questionCountSelect" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Jumlah Soal</label>
+            <select id="questionCountSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="10">10 Soal</option>
+              <option value="20" selected>20 Soal</option>
+              <option value="30">30 Soal</option>
+              <option value="all">Semua Soal di Bab Ini</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Mode Gabung Semua -->
+      <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold">UJIAN</span>
+            <h3 class="font-bold text-emerald-950 dark:text-emerald-100 text-lg">Gabung Semua Bab (Bab 1–15)</h3>
+          </div>
+          <p id="totalKanjiLabel" class="text-sm text-emerald-700 dark:text-emerald-300 mt-1">Menguji hafalan seluruh kosakata kanji secara acak.</p>
+        </div>
+        <button type="button" onclick="startQuiz('all')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition active:scale-95">
+          Mulai Mode Ujian →
+        </button>
+      </div>
+
+      <!-- Daftar 15 Bab -->
+      <div>
+        <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-3">Pilih Bab (1–15)</h3>
+        <div id="chapterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ ==================== -->
+    <section id="quizView" class="hidden fade-in space-y-5 max-w-3xl mx-auto">
+      <!-- Bar Atas Kuis -->
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" onclick="goHome()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium transition">
+          ← Menu
+        </button>
+        <div class="text-center">
+          <p id="quizChapterTitle" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">Bab 1</p>
+          <p id="quizProgressText" class="text-sm font-semibold text-slate-700 dark:text-slate-200">Soal 1 dari 10</p>
+        </div>
+        <div class="px-3.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-sm font-bold">
+          Skor: <span id="liveScore">0</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Kartu Soal -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8">
+        <div class="text-center mb-6">
+          <span id="questionTypeBadge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300 mb-3">
+            Pilihan Ganda
+          </span>
+          <p id="questionInstruction" class="text-sm text-slate-500 dark:text-slate-400 mb-2">
+            Pilih Furigana yang tepat untuk Kanji di bawah ini!
+          </p>
+          <div id="questionKanji" class="font-jp text-5xl sm:text-6xl font-black text-slate-900 dark:text-white tracking-wide py-4 select-all">
+            魚
+          </div>
+        </div>
+
+        <!-- Area Jawaban Pilihan Ganda (ABCD) -->
+        <div id="mcqContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 hidden">
+          <!-- Tombol A, B, C, D diisi JS -->
+        </div>
+
+        <!-- Area Jawaban Isian Mengetik -->
+        <form id="typingForm" onsubmit="submitTypingAnswer(event)" class="space-y-4 hidden max-w-md mx-auto">
+          <div>
+            <label for="inputFurigana" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">
+              Furigana (Hiragana atau Romaji) <span class="text-rose-500">*</span>
+            </label>
+            <input
+              id="inputFurigana"
+              type="text"
+              autocomplete="off"
+              placeholder="Contoh: さかな atau sakana"
+              class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-base font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+          <div>
+            <label for="inputMeaning" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">
+              Arti Bahasa Indonesia <span class="text-slate-400 font-normal">(opsional untuk latihan)</span>
+            </label>
+            <input
+              id="inputMeaning"
+              type="text"
+              autocomplete="off"
+              placeholder="Contoh: Ikan"
+              class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-base font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+          <button id="checkTypingBtn" type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition active:scale-95">
+            Cek Jawaban (Enter)
+          </button>
+        </form>
+
+        <!-- Kotak Koreksi / Feedback -->
+        <div id="feedbackBox" class="hidden mt-6 rounded-2xl p-5 border-2 fade-in">
+          <div class="flex items-start gap-3">
+            <div id="feedbackIcon" class="text-2xl leading-none">✅</div>
+            <div class="flex-1 space-y-1.5">
+              <h4 id="feedbackTitle" class="font-extrabold text-base">Benar!</h4>
+              <p id="feedbackUserAnswer" class="text-sm"></p>
+              <div id="feedbackCorrectAnswer" class="text-sm font-medium pt-1"></div>
+            </div>
+          </div>
+          <button id="nextBtn" type="button" onclick="nextQuestion()" class="mt-4 w-full py-3 rounded-xl font-bold text-sm text-white transition active:scale-95 shadow-sm">
+            Soal Berikutnya →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: RESULT ==================== -->
+    <section id="resultView" class="hidden fade-in space-y-6 max-w-3xl mx-auto">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 text-center">
+        <div id="resultEmoji" class="text-5xl mb-3">🎉</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-1">Kuis Selesai!</h2>
+        <p id="resultSubtitle" class="text-slate-500 dark:text-slate-400 text-sm mb-6">Bab 1</p>
+
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800 p-4 border border-slate-200 dark:border-slate-700">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Skor</p>
+            <p id="finalScoreText" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">8/10</p>
+          </div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800 p-4 border border-slate-200 dark:border-slate-700">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Persentase</p>
+            <p id="finalPercentText" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">80%</p>
+          </div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800 p-4 border border-slate-200 dark:border-slate-700">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Salah</p>
+            <p id="finalWrongText" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-1">2</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <button type="button" onclick="repeatCurrentChapter()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+            🔄 Ulangi Bab Ini
+          </button>
+          <button type="button" onclick="goHome()" class="px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 font-bold text-sm transition">
+            📚 Pilih Bab Lain
+          </button>
+        </div>
+      </div>
+
+      <!-- Daftar Kanji yang Salah -->
+      <div id="wrongListSection" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-rose-200 dark:border-rose-900/60 shadow-sm p-6">
+        <h3 class="font-bold text-lg text-rose-700 dark:text-rose-400 mb-3">📌 Kanji yang Perlu Dipelajari Ulang</h3>
+        <div id="wrongListContainer" class="divide-y divide-slate-200 dark:divide-slate-800">
+          <!-- Diisi JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: FLASHCARD ==================== -->
+    <section id="flashcardView" class="hidden fade-in space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="goHome()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium transition">
+          ← Menu
+        </button>
+        <div class="text-center flex-1 min-w-[160px]">
+          <h2 id="fcChapterTitle" class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Flashcard Bab 1</h2>
+          <p id="fcCountText" class="text-xs text-slate-500 dark:text-slate-400">39 Kanji • Ketuk kartu untuk membalik</p>
+        </div>
+        <button type="button" onclick="startQuizFromFlashcard()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          Mulai Kuis →
+        </button>
+      </div>
+
+      <div id="flashcardGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
+        <!-- Kartu Flashcard diisi otomatis oleh JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== DATABASE LENGKAP 15 BAB (613 KANJI JFT A2 & IRODORI-1) ====================
+    const RAW_CHAPTERS = [
+      {
+        id: 1,
+        title: 'Bab 1',
+        topic: 'Makanan, Sifat, Waktu, Hari, Kata Kerja & Angka',
+        data: [
+          ['魚', 'さかな', 'Ikan'],
+          ['肉', 'にく', 'Daging'],
+          ['卵', 'たまご', 'Telur'],
+          ['水', 'みず', 'Air'],
+          ['食べます', 'たべます', 'Makan'],
+          ['飲みます', 'のみます', 'Minum'],
+          ['大きい', 'おおきい', 'Besar'],
+          ['小さい', 'ちいさい', 'Kecil'],
+          ['新しい', 'あたらしい', 'Baru'],
+          ['古い', 'ふるい', 'Lama, usang'],
+          ['~時', '~じ', '~ jam'],
+          ['~分', '~ふん', '~ menit'],
+          ['~半', '~はん', '~ setengah'],
+          ['月曜日', 'げつようび', 'Senin'],
+          ['火曜日', 'かようび', 'Selasa'],
+          ['水曜日', 'すいようび', 'Rabu'],
+          ['木曜日', 'もくようび', 'Kamis'],
+          ['金曜日', 'きんようび', 'Jumat'],
+          ['土曜日', 'どようび', 'Sabtu'],
+          ['日曜日', 'にちようび', 'Minggu'],
+          ['言います', 'いいます', 'Berkata'],
+          ['話します', 'はなします', 'Berbicara'],
+          ['読みます', 'よみます', 'Membaca'],
+          ['見ます', 'みます', 'Melihat'],
+          ['聞きます', 'ききます', 'Mendengarkan'],
+          ['書きます', 'かきます', 'Menulis'],
+          ['一', 'いち', 'Satu'],
+          ['二', 'に', 'Dua'],
+          ['三', 'さん', 'Tiga'],
+          ['四', 'よん', 'Empat'],
+          ['五', 'ご', 'Lima'],
+          ['六', 'ろく', 'Enam'],
+          ['七', 'なな', 'Tujuh'],
+          ['八', 'はち', 'Delapan'],
+          ['九', 'きゅう', 'Sembilan'],
+          ['十', 'じゅう', 'Sepuluh'],
+          ['~年', '~ねん', '~ tahun'],
+          ['~月', '~がつ', '~ bulan'],
+          ['~日', '~にち', '~ tanggal']
+        ]
+      },
+      {
+        id: 2,
+        title: 'Bab 2',
+        topic: 'Arah, Pintu, Uang, Perjalanan, Keluarga & Bahasa',
+        data: [
+          ['東', 'ひがし', 'Timur'],
+          ['西', 'にし', 'Barat'],
+          ['南', 'みなみ', 'Selatan'],
+          ['北', 'きた', 'Utara'],
+          ['~口', '~ぐち', '~ pintu'],
+          ['東口', 'ひがしぐち', 'Pintu timur'],
+          ['西口', 'にしぐち', 'Pintu barat'],
+          ['南口', 'みなみぐち', 'Pintu selatan'],
+          ['北口', 'きたぐち', 'Pintu utara'],
+          ['買います', 'かいます', 'Membeli'],
+          ['買い物', 'かいもの', 'Belanja'],
+          ['お金', 'おかね', 'Uang'],
+          ['~円', '~えん', '~ yen'],
+          ['百', 'ひゃく', '100'],
+          ['千', 'せん', '1000'],
+          ['万', 'まん', '10000'],
+          ['百円', 'ひゃくえん', '100 yen'],
+          ['千円', 'せんえん', '1000 yen'],
+          ['一万円', 'いちまんえん', '10000 yen'],
+          ['行きます', 'いきます', 'Pergi'],
+          ['来ます', 'きます', 'Datang'],
+          ['会います', 'あいます', 'Bertemu'],
+          ['休みます', 'やすみます', 'Libur, istirahat'],
+          ['日本', 'にほん', 'Jepang'],
+          ['東京', 'とうきょう', 'Tokyo'],
+          ['私', 'わたし', 'Saya'],
+          ['父', 'ちち', 'Ayah'],
+          ['母', 'はは', 'Ibu'],
+          ['子供', 'こども', 'Anak'],
+          ['男', 'おとこ', 'Laki-laki'],
+          ['女', 'おんな', 'Perempuan'],
+          ['人', 'ひと', 'Orang'],
+          ['お父さん', 'おとうさん', 'Ayah (orang lain)'],
+          ['お母さん', 'おかあさん', 'Ibu (orang lain)'],
+          ['何人', 'なんにん', 'Berapa orang?'],
+          ['国', 'くに', 'Negara'],
+          ['外国', 'がいこく', 'Luar negeri'],
+          ['~語', '~ご', '~ bahasa'],
+          ['日本語', 'にほんご', 'Bahasa Jepang'],
+          ['英語', 'えいご', 'Bahasa Inggris'],
+          ['中国語', 'ちゅうごくご', 'Bahasa China'],
+          ['~人', '~じん', '~ orang'],
+          ['日本人', 'にほんじん', 'Orang Jepang']
+        ]
+      },
+      {
+        id: 3,
+        title: 'Bab 3',
+        topic: 'Hobi, Musim, Alam, Cuaca, Kota, Warna & Stasiun',
+        data: [
+          ['好き', 'すき', 'Suka'],
+          ['本', 'ほん', 'Buku'],
+          ['読書', 'どくしょ', 'Bacaan'],
+          ['何', 'なに', 'Apa?'],
+          ['春', 'はる', 'Musim semi'],
+          ['夏', 'なつ', 'Musim panas'],
+          ['秋', 'あき', 'Musim gugur'],
+          ['冬', 'ふゆ', 'Musim dingin'],
+          ['今', 'いま', 'Sekarang'],
+          ['花', 'はな', 'Bunga'],
+          ['海', 'うみ', 'Laut'],
+          ['山', 'やま', 'Gunung'],
+          ['川', 'かわ', 'Sungai'],
+          ['今日', 'きょう', 'Hari ini'],
+          ['天気', 'てんき', 'Cuaca'],
+          ['晴れ', 'はれ', 'Cerah'],
+          ['雨', 'あめ', 'Hujan'],
+          ['雪', 'ゆき', 'Salju'],
+          ['雲', 'くも', 'Mendung'],
+          ['風', 'かぜ', 'Angin'],
+          ['空', 'そら', 'Langit'],
+          ['町', 'まち', 'Kota'],
+          ['店', 'みせ', 'Toko'],
+          ['人気', 'にんき', 'Popularitas, ketenaran'],
+          ['多い', 'おおい', 'Banyak'],
+          ['少ない', 'すくない', 'Sedikit'],
+          ['高い', 'たかい', 'Mahal'],
+          ['安い', 'やすい', 'Murah'],
+          ['広い', 'ひろい', 'Luas'],
+          ['道', 'みち', 'Jalan'],
+          ['通り', 'とおり', 'Jalan (lalu lintas)'],
+          ['右', 'みぎ', 'Kanan'],
+          ['左', 'ひだり', 'Kiri'],
+          ['一つ', 'ひとつ', 'Satu buah'],
+          ['二つ', 'ふたつ', 'Dua buah'],
+          ['赤い', 'あかい', 'Merah'],
+          ['青い', 'あおい', 'Biru'],
+          ['黒い', 'くろい', 'Hitam'],
+          ['白い', 'しろい', 'Putih'],
+          ['時間', 'じかん', 'Waktu'],
+          ['場所', 'ばしょ', 'Tempat'],
+          ['駅', 'えき', 'Stasiun'],
+          ['日', 'ひ', 'Matahari']
+        ]
+      },
+      {
+        id: 4,
+        title: 'Bab 4',
+        topic: 'Aktivitas, Waktu, Sekolah, Minuman & Masakan',
+        data: [
+          ['出かけます', 'でかけます', 'Meninggalkan rumah'],
+          ['待ちます', 'まちます', 'Menunggu'],
+          ['止まります', 'とまります', 'Berhenti'],
+          ['食事', 'しょくじ', 'Makan bersama'],
+          ['仕事', 'しごと', 'Pekerjaan'],
+          ['前', 'まえ', 'Sebelum'],
+          ['後', 'あと', 'Setelah'],
+          ['朝', 'あさ', 'Pagi'],
+          ['昼', 'ひる', 'Siang'],
+          ['夜', 'よる', 'Malam'],
+          ['乗ります', 'のります', 'Naik'],
+          ['学校', 'がっこう', 'Sekolahan'],
+          ['小学校', 'しょうがっこう', 'SD'],
+          ['中学校', 'ちゅうがっこう', 'SMP'],
+          ['高校', 'こうこう', 'SMA'],
+          ['大学', 'だいがく', 'Universitas'],
+          ['先生', 'せんせい', 'Guru'],
+          ['学生', 'がくせい', 'Murid, siswa'],
+          ['~年生', '~ねんせい', 'Kelas ~'],
+          ['勉強', 'べんきょう', 'Pelajaran'],
+          ['文化', 'ぶんか', 'Kebudayaan'],
+          ['音楽', 'おんがく', 'Musik'],
+          ['旅行', 'りょこう', 'Wisata'],
+          ['留学', 'りゅうがく', 'Belajar di luar negeri'],
+          ['友達', 'ともだち', 'Teman'],
+          ['楽しい', 'たのしい', 'Gembira'],
+          ['週', 'しゅう', 'Minggu'],
+          ['~回', '~かい', '~ kali'],
+          ['食べ物', 'たべもの', 'Makanan'],
+          ['飲み物', 'のみもの', 'Minuman'],
+          ['お茶', 'おちゃ', 'Teh hijau'],
+          ['お酒', 'おさけ', 'Sake'],
+          ['作ります', 'つくります', 'Membuat'],
+          ['持っていきます', 'もっていきます', 'Membawa pergi'],
+          ['お願いします', 'おねがいします', 'Tolong'],
+          ['料理', 'りょうり', 'Masakan'],
+          ['味', 'あじ', 'Rasa'],
+          ['色', 'いろ', 'Warna'],
+          ['野菜', 'やさい', 'Sayuran'],
+          ['少し', 'すこし', 'Sedikit'],
+          ['中', 'なか', 'Dalam'],
+          ['入っています', 'はいっています', 'Masuk'],
+          ['会社', 'かいしゃ', 'Perusahaan']
+        ]
+      },
+      {
+        id: 5,
+        title: 'Bab 5',
+        topic: 'Kantor, Bandara, Transportasi, Tubuh & Olahraga',
+        data: [
+          ['本社', 'ほんしゃ', 'Kantor pusat'],
+          ['支社', 'ししゃ', 'Kantor cabang'],
+          ['出張', 'しゅっちょう', 'Dinas luar kota'],
+          ['空港', 'くうこう', 'Bandara'],
+          ['出発', 'しゅっぱつ', 'Keberangkatan'],
+          ['到着', 'とうちゃく', 'Kedatangan'],
+          ['午前', 'ごぜん', 'AM'],
+          ['午後', 'ごご', 'PM'],
+          ['自分', 'じぶん', 'Sendiri'],
+          ['電話', 'でんわ', 'Telepon'],
+          ['電気', 'でんき', 'Listrik'],
+          ['電車', 'でんしゃ', 'Kereta'],
+          ['車', 'くるま', 'Mobil'],
+          ['送ります', 'おくります', 'Mengirim'],
+          ['使います', 'つかいます', 'Menggunakan'],
+          ['借ります', 'かります', 'Meminjam'],
+          ['体', 'からだ', 'Badan'],
+          ['頭', 'あたま', 'Kepala'],
+          ['目', 'め', 'Mata'],
+          ['口', 'くち', 'Mulut'],
+          ['耳', 'みみ', 'Telinga'],
+          ['手', 'て', 'Tangan'],
+          ['足', 'あし', 'Kaki'],
+          ['上', 'うえ', 'Atas'],
+          ['下', 'した', 'Bawah'],
+          ['毎~', 'まい~', '~ setiap'],
+          ['毎朝', 'まいあさ', 'Setiap pagi'],
+          ['毎日', 'まいにち', 'Setiap hari'],
+          ['週末', 'しゅうまつ', 'Akhir pekan'],
+          ['元気', 'げんき', 'Sehat'],
+          ['外', 'そと', 'Luar'],
+          ['起きます', 'おきます', 'Bangun tidur'],
+          ['歩きます', 'あるきます', 'Berjalan'],
+          ['走ります', 'はしります', 'Berlari'],
+          ['泳ぎます', 'およぎます', 'Berenang'],
+          ['お祝い', 'おいわい', 'Perayaan'],
+          ['誕生日', 'たんじょうび', 'Ulang tahun'],
+          ['結婚', 'けっこん', 'Pernikahan'],
+          ['絵', 'え', 'Gambar, lukisan'],
+          ['写真', 'しゃしん', 'Foto'],
+          ['時計', 'とけい', 'Jam'],
+          ['着ます', 'きます', 'Memakai pakaian'],
+          ['先~', 'せん~', '~ lalu']
+        ]
+      },
+      {
+        id: 6,
+        title: 'Bab 6',
+        topic: 'Waktu Lalu/Depan, Keluarga, Sifat, Lagu & Makanan',
+        data: [
+          ['先週', 'せんしゅう', 'Minggu lalu'],
+          ['今月', 'こんげつ', 'Bulan ini'],
+          ['来年', 'らいねん', 'Tahun depan'],
+          ['今年', 'ことし', 'Tahun ini'],
+          ['去年', 'きょねん', 'Tahun lalu'],
+          ['家', 'いえ', 'Rumah'],
+          ['思います', 'おもいます', 'Mengira'],
+          ['自己紹介', 'じこしょうかい', 'Perkenalan'],
+          ['名前', 'なまえ', 'Nama'],
+          ['意味', 'いみ', 'Arti'],
+          ['本屋', 'ほんや', 'Toko buku'],
+          ['近く', 'ちかく', 'Dekat'],
+          ['住みます', 'すみます', 'Tinggal'],
+          ['働きます', 'はたらきます', 'Bekerja'],
+          ['~番目', '~ばんめ', 'Urutan yang ~'],
+          ['兄', 'あに', 'Kakak laki-laki (sendiri)'],
+          ['お兄さん', 'おにいさん', 'Kakak laki-laki (orang lain)'],
+          ['姉', 'あね', 'Kakak perempuan (sendiri)'],
+          ['お姉さん', 'おねえさん', 'Kakak perempuan (orang lain)'],
+          ['弟', 'おとうと', 'Adik laki-laki (sendiri)'],
+          ['妹', 'いもうと', 'Adik perempuan (sendiri)'],
+          ['家族', 'かぞく', 'Keluarga'],
+          ['長い', 'ながい', 'Panjang'],
+          ['短い', 'みじかい', 'Pendek'],
+          ['低い', 'ひくい', 'Rendah'],
+          ['上手', 'じょうず', 'Pandai'],
+          ['歌', 'うた', 'Lagu'],
+          ['歌います', 'うたいます', 'Menyanyi'],
+          ['客', 'きゃく', 'Tamu'],
+          ['注文', 'ちゅうもん', 'Pesanan'],
+          ['洋食', 'ようしょく', 'Makanan barat'],
+          ['和食', 'わしょく', 'Makanan jepang'],
+          ['牛肉', 'ぎゅうにく', 'Daging sapi'],
+          ['地方', 'ちほう', 'Daerah, wilayah'],
+          ['有名', 'ゆうめい', 'Terkenal'],
+          ['生', 'なま', 'Mentah'],
+          ['冷たい', 'つめたい', 'Dingin (benda)'],
+          ['ご飯', 'ごはん', 'Nasi'],
+          ['塩', 'しお', 'Garam'],
+          ['全部', 'ぜんぶ', 'Semua'],
+          ['~方', '~かた', 'Cara ~'],
+          ['食べ方', 'たべかた', 'Cara makan'],
+          ['熱い', 'あつい', 'Panas (benda)']
+        ]
+      },
+      {
+        id: 7,
+        title: 'Bab 7',
+        topic: 'Alam, Wisata, Biaya, Acara, Festival & Tahun Baru',
+        data: [
+          ['苦手', 'にがて', 'Susah, tidak begitu suka'],
+          ['入れます', 'いれます', 'Memasukkan'],
+          ['木', 'き', 'Pohon'],
+          ['森', 'もり', 'Hutan'],
+          ['島', 'しま', 'Pulau'],
+          ['自然', 'しぜん', 'Alam'],
+          ['船', 'ふね', 'Kapal'],
+          ['暑い', 'あつい', 'Panas (cuaca)'],
+          ['帰ります', 'かえります', 'Pulang'],
+          ['予約します', 'よやくします', 'Memesan'],
+          ['運転します', 'うんてんします', 'Menyetir'],
+          ['~中', '~ちゅう', 'Sedang / dalam ~'],
+          ['旅行中', 'りょこうちゅう', 'Sedang wisata'],
+          ['観光地', 'かんこうち', 'Tempat wisata'],
+          ['女性', 'じょせい', 'Wanita'],
+          ['男性', 'だんせい', 'Pria'],
+          ['動物', 'どうぶつ', 'Hewan'],
+          ['空気', 'くうき', 'Udara'],
+          ['料金', 'りょうきん', 'Biaya, tarif'],
+          ['無料', 'むりょう', 'Gratis'],
+          ['明るい', 'あかるい', 'Terang'],
+          ['便利', 'べんり', 'Praktis'],
+          ['一年中', 'いちねんじゅう', 'Sepanjang tahun'],
+          ['受付', 'うけつけ', 'Penerima tamu'],
+          ['広場', 'ひろば', 'Lapangan'],
+          ['問題', 'もんだい', 'Soal, masalah'],
+          ['同じ', 'おなじ', 'Sama'],
+          ['集まります', 'あつまります', 'Berkumpul'],
+          ['始まります', 'はじまります', 'Mulai'],
+          ['終わります', 'おわります', 'Selesai'],
+          ['中止します', 'ちゅうしします', 'Membatalkan'],
+          ['教えます', 'おしえます', 'Memberitahu, mengajar'],
+          ['祭り', 'まつり', 'Perayaan'],
+          ['日本祭り', 'にほんまつり', 'Perayaan Jepang'],
+          ['会場', 'かいじょう', 'Ruang pertemuan'],
+          ['入場料', 'にゅうじょうりょう', 'Tarif masuk'],
+          ['参加者', 'さんかしゃ', 'Peserta'],
+          ['急ぎます', 'いそぎます', 'Buru-buru'],
+          ['決めます', 'きめます', 'Menentukan'],
+          ['知ります', 'しります', 'Kenal, tahu'],
+          ['正月', 'しょうがつ', 'Tahun baru'],
+          ['年末', 'ねんまつ', 'Akhir tahun'],
+          ['年始', 'ねんし', 'Awal tahun']
+        ]
+      },
+      {
+        id: 8,
+        title: 'Bab 8',
+        topic: 'Keluarga, Ujian, Elektronik, Toko, Kyoto & Sejarah',
+        data: [
+          ['親', 'おや', 'Orang tua'],
+          ['忙しい', 'いそがしい', 'Sibuk'],
+          ['特別', 'とくべつ', 'Istimewa, spesial'],
+          ['帰国', 'きこく', 'Pulang ke negara'],
+          ['喜びます', 'よろこびます', 'Merasa senang/gembira'],
+          ['幸せ', 'しあわせ', 'Bahagia'],
+          ['成長', 'せいちょう', 'Pertumbuhan'],
+          ['長生き', 'ながいき', 'Umur panjang'],
+          ['願い事', 'ねがいこと', 'Keinginan, harapan'],
+          ['合格', 'ごうかく', 'Lulus (ujian)'],
+          ['試験', 'しけん', 'Ujian'],
+          ['大人', 'おとな', 'Orang dewasa'],
+          ['~式', '~しき', 'Upacara ~'],
+          ['~市', '~し', 'Kota ~'],
+          ['商品', 'しょうひん', 'Barang dagangan'],
+          ['電気製品', 'でんきせいひん', 'Peralatan listrik'],
+          ['電子レンジ', 'でんしレンジ', 'Oven / microwave'],
+          ['~機', '~き', 'Mesin ~'],
+          ['店員', 'てんいん', 'Penjaga toko'],
+          ['調子', 'ちょうし', 'Keadaan, kondisi'],
+          ['悪い', 'わるい', 'Jelek'],
+          ['動きます', 'うごきます', 'Bergerak'],
+          ['考えます', 'かんがえます', 'Berpikir'],
+          ['音', 'おと', 'Suara (benda)'],
+          ['出ます', 'でます', 'Keluar'],
+          ['機能', 'きのう', 'Fungsi'],
+          ['省エネ', 'しょうエネ', 'Penghematan energi'],
+          ['日本製', 'にほんせい', 'Buatan Jepang'],
+          ['重い', 'おもい', 'Berat'],
+          ['軽い', 'かるい', 'Ringan'],
+          ['静か', 'しずか', 'Tenang'],
+          ['早く', 'はやく', 'Cepat'],
+          ['方', 'ほう', 'Arah'],
+          ['洗います', 'あらいます', 'Mencuci'],
+          ['満足します', 'まんぞくします', 'Puas'],
+          ['京都', 'きょうと', 'Kyoto'],
+          ['神社', 'じんじゃ', 'Kuil Shinto'],
+          ['お寺', 'おてら', 'Kuil Buddha'],
+          ['仏教', 'ぶっきょう', 'Agama Buddha'],
+          ['歴史', 'れきし', 'Sejarah'],
+          ['世界', 'せかい', 'Dunia'],
+          ['中心', 'ちゅうしん', 'Pusat'],
+          ['~世紀', '~せいき', 'Abad ~']
+        ]
+      },
+      {
+        id: 9,
+        title: 'Bab 9',
+        topic: 'Museum, Peralatan, Suhu, Pakaian, Kehidupan & Profesi',
+        data: [
+          ['~的', '~てき', 'Bersifat / berbau ~'],
+          ['日本的', 'にほんてき', 'Berbau Jepang'],
+          ['歴史的', 'れきしてき', 'Bersejarah'],
+          ['飲食', 'いんしょく', 'Makan minum'],
+          ['禁止', 'きんし', 'Larangan'],
+          ['説明', 'せつめい', 'Penjelasan'],
+          ['道具', 'どうぐ', 'Peralatan'],
+          ['博物館', 'はくぶつかん', 'Museum'],
+          ['必要', 'ひつよう', 'Keperluan, kebutuhan'],
+          ['~階', '~かい', 'Lantai ~'],
+          ['油', 'あぶら', 'Minyak, oli'],
+          ['紙', 'かみ', 'Kertas'],
+          ['温度', 'おんど', 'Suhu, derajat'],
+          ['活動', 'かつどう', 'Kegiatan, aktivitas'],
+          ['会議室', 'かいぎしつ', 'Ruang rapat'],
+          ['寒い', 'さむい', 'Dingin (suhu)'],
+          ['出します', 'だします', 'Mengeluarkan, mengirim'],
+          ['~度', '~ど', '~ derajat'],
+          ['~点', '~てん', 'Nilai ~'],
+          ['服', 'ふく', 'Baju, pakaian'],
+          ['自転車', 'じてんしゃ', 'Sepeda'],
+          ['自動車', 'じどうしゃ', 'Mobil'],
+          ['売ります', 'うります', 'Menjual'],
+          ['貸します', 'かします', 'Meminjamkan'],
+          ['返します', 'かえします', 'Mengembalikan'],
+          ['変わります', 'かわります', 'Berubah, mengganti'],
+          ['~用', '~よう', 'Urusan, keperluan ~'],
+          ['子供用', 'こどもよう', 'Keperluan anak'],
+          ['人生', 'じんせい', 'Kehidupan'],
+          ['歌手', 'かしゅ', 'Penyanyi'],
+          ['選手', 'せんしゅ', 'Atlet, pemain'],
+          ['画家', 'がか', 'Pelukis'],
+          ['作家', 'さっか', 'Pengarang'],
+          ['入学', 'にゅうがく', 'Masuk sekolah'],
+          ['卒業', 'そつぎょう', 'Lulus (sekolah)'],
+          ['病気', 'びょうき', 'Sakit'],
+          ['若い', 'わかい', 'Muda'],
+          ['生まれます', 'うまれます', 'Lahir'],
+          ['思い出', 'おもいで', 'Kenangan'],
+          ['生活', 'せいかつ', 'Kehidupan sehari-hari'],
+          ['映画', 'えいが', 'Film'],
+          ['夫', 'おっと', 'Suami (sendiri)'],
+          ['妻', 'つま', 'Istri (sendiri)']
+        ]
+      },
+      {
+        id: 10,
+        title: 'Bab 10',
+        topic: 'Keluarga, Olahraga, Tempat Umum, Lalu Lintas & Makan',
+        data: [
+          ['両親', 'りょうしん', 'Orang tua (ayah ibu)'],
+          ['不便', 'ふべん', 'Tidak praktis'],
+          ['選びます', 'えらびます', 'Memilih'],
+          ['寝ます', 'ねます', 'Tidur'],
+          ['サッカー場', 'サッカーじょう', 'Lapangan sepak bola'],
+          ['試合', 'しあい', 'Pertandingan'],
+          ['日曜日', 'にちようび', 'Hari Minggu'],
+          ['強い', 'つよい', 'Kuat'],
+          ['弱い', 'よわい', 'Lemah'],
+          ['勝ちます', 'かちます', 'Menang'],
+          ['負けます', 'まけます', 'Kalah'],
+          ['~対~', '~たい~', '~ lawan ~'],
+          ['庭', 'にわ', 'Halaman'],
+          ['公園', 'こうえん', 'Taman'],
+          ['病院', 'びょういん', 'Rumah sakit'],
+          ['交通', 'こうつう', 'Lalu lintas'],
+          ['通勤', 'つうきん', 'Perjalanan ke kantor'],
+          ['安全', 'あんぜん', 'Keselamatan'],
+          ['危ない', 'あぶない', 'Bahaya'],
+          ['遠い', 'とおい', 'Jauh'],
+          ['努めます', 'つとめます', 'Berusaha, bekerja'],
+          ['~以上', '~いじょう', '~ lebih'],
+          ['~以下', '~いか', '~ kurang'],
+          ['海外', 'かいがい', 'Luar negeri'],
+          ['食生活', 'しょくせいかつ', 'Pola makan'],
+          ['健康', 'けんこう', 'Kesehatan'],
+          ['家庭料理', 'かていりょうり', 'Masakan rumah tangga'],
+          ['材料', 'ざいりょう', 'Bahan'],
+          ['量', 'りょう', 'Jumlah, kuantitas'],
+          ['米', 'こめ', 'Beras'],
+          ['~食', '~しょく', 'Makan ~'],
+          ['朝食', 'ちょうしょく', 'Makan pagi'],
+          ['昼食', 'ちゅうしょく', 'Makan siang'],
+          ['夕食', 'ゆうしょく', 'Makan malam'],
+          ['外食', 'がいしょく', 'Makan di luar'],
+          ['定食', 'ていしょく', 'Menu makanan tetap'],
+          ['住所', 'じゅうしょ', 'Alamat'],
+          ['訪問', 'ほうもん', 'Kunjungan'],
+          ['経験', 'けいけん', 'Pengalaman'],
+          ['親切', 'しんせつ', 'Ramah'],
+          ['座ります', 'すわります', 'Duduk'],
+          ['立ちます', 'たちます', 'Berdiri'],
+          ['~観', '~かん', 'Pandangan ~']
+        ]
+      },
+      {
+        id: 11,
+        title: 'Bab 11',
+        topic: 'Rencana, Belajar, Hubungan, Kerja & Penerbangan',
+        data: [
+          ['約~', 'やく~', 'Kira-kira, sekitar'],
+          ['計画', 'けいかく', 'Rencana, program'],
+          ['自信', 'じしん', 'Percaya diri'],
+          ['方法', 'ほうほう', 'Cara'],
+          ['目的', 'もくてき', 'Tujuan'],
+          ['難しい', 'むずかしい', 'Sulit'],
+          ['通じます', 'つうじます', 'Berhubungan, menguasai'],
+          ['習います', 'ならいます', 'Belajar kepada'],
+          ['学びます', 'まなびます', 'Belajar'],
+          ['~級', '~きゅう', 'Kelas, tingkat ~'],
+          ['初級', 'しょきゅう', 'Kelas dasar'],
+          ['中級', 'ちゅうきゅう', 'Kelas menengah'],
+          ['上級', 'じょうきゅう', 'Kelas atas'],
+          ['相手', 'あいて', 'Pasangan, lawan'],
+          ['気持ち', 'きもち', 'Perasaan'],
+          ['恋人', 'こいびと', 'Pacar'],
+          ['出会い', 'であい', 'Pertemuan'],
+          ['最近', 'さいきん', 'Akhir-akhir ini'],
+          ['最高', 'さいこう', 'Teratas, tertinggi'],
+          ['出席', 'しゅっせき', 'Kehadiran'],
+          ['招待', 'しょうたい', 'Undangan'],
+          ['~合う', '~あう', 'Saling ~'],
+          ['社会人', 'しゃかいじん', 'Anggota masyarakat'],
+          ['職場', 'しょくば', 'Tempat kerja'],
+          ['給料', 'きゅうりょう', 'Gaji'],
+          ['人間関係', 'にんげんかんけい', 'Hubungan antar manusia'],
+          ['親友', 'しんゆう', 'Teman karib'],
+          ['恋愛', 'れんあい', 'Percintaan, asmara'],
+          ['相談', 'そうだん', 'Musyawarah, konsultasi'],
+          ['心', 'こころ', 'Hati'],
+          ['心配', 'しんぱい', 'Khawatir'],
+          ['不安', 'ふあん', 'Kegelisahan'],
+          ['お客様', 'おきゃくさま', 'Tamu (sopan)'],
+          ['手続き', 'てつづき', 'Prosedur'],
+          ['飛行機', 'ひこうき', 'Pesawat terbang'],
+          ['変更', 'へんこう', 'Perubahan'],
+          ['予定', 'よてい', 'Rencana'],
+          ['利用', 'りよう', 'Penggunaan'],
+          ['忘れ物', 'わすれもの', 'Benda yang tertinggal'],
+          ['助けます', 'たすけます', 'Menolong'],
+          ['~航空', '~こうくう', 'Penerbangan ~'],
+          ['~便', '~びん', 'Nomor penerbangan ~'],
+          ['体力', 'たいりょく', 'Kekuatan fisik']
+        ]
+      },
+      {
+        id: 12,
+        title: 'Bab 12',
+        topic: 'Kerjasama, Bahasa Jepang, Arah, Waktu & Ruang Kelas',
+        data: [
+          ['協力', 'きょうりょく', 'Kerjasama'],
+          ['担当', 'たんとう', 'Petugas'],
+          ['報告', 'ほうこく', 'Melapor'],
+          ['連絡', 'れんらく', 'Menghubungi'],
+          ['募集', 'ぼしゅう', 'Penerimaan, perekrutan'],
+          ['輸出', 'ゆしゅつ', 'Ekspor'],
+          ['輸入', 'ゆにゅう', 'Impor'],
+          ['会話', 'かいわ', 'Percakapan'],
+          ['形', 'かたち', 'Bentuk'],
+          ['漢字', 'かんじ', 'Kanji'],
+          ['答え', 'こたえ', 'Jawaban'],
+          ['質問', 'しつもん', 'Pertanyaan'],
+          ['正しい', 'ただしい', 'Benar'],
+          ['読解', 'どっかい', 'Bacaan'],
+          ['表現', 'ひょうげん', 'Pengucapan, ungkapan'],
+          ['文', 'ぶん', 'Kalimat'],
+          ['文型', 'ぶんけい', 'Pola kalimat'],
+          ['文法', 'ぶんぽう', 'Tata bahasa'],
+          ['もう一度', 'もういちど', 'Sekali lagi'],
+          ['例', 'れい', 'Contoh'],
+          ['練習', 'れんしゅう', 'Latihan'],
+          ['~枚', '~まい', '~ lembar'],
+          ['今週', 'こんしゅう', 'Minggu ini'],
+          ['今度', 'こんど', 'Lain kali'],
+          ['横', 'よこ', 'Sebelah'],
+          ['押します', 'おします', 'Menekan, mendorong'],
+          ['引きます', 'ひきます', 'Menarik'],
+          ['温泉', 'おんせん', 'Pemandian air panas'],
+          ['来週', 'らいしゅう', 'Minggu depan'],
+          ['犬', 'いぬ', 'Anjing'],
+          ['夕方', 'ゆうがた', 'Sore'],
+          ['季節', 'きせつ', 'Musim'],
+          ['昨日', 'きのう', 'Kemarin'],
+          ['明日', 'あした', 'Besok'],
+          ['食堂', 'しょくどう', 'Kantin'],
+          ['銀行', 'ぎんこう', 'Bank'],
+          ['受付', 'うけつけ', 'Resepsionis'],
+          ['門', 'もん', 'Pintu gerbang'],
+          ['登ります', 'のぼります', 'Mendaki'],
+          ['教科書', 'きょうかしょ', 'Buku panduan'],
+          ['教室', 'きょうしつ', 'Ruang kelas'],
+          ['参加します', 'さんかします', 'Berpartisipasi'],
+          ['用意します', 'よういします', 'Menyiapkan']
+        ]
+      },
+      {
+        id: 13,
+        title: 'Bab 13',
+        topic: 'Daging, Rasa, Data, Kesehatan, Bayar & Gangguan',
+        data: [
+          ['牛肉', 'ぎゅうにく', 'Daging sapi'],
+          ['豚肉', 'ぶたにく', 'Daging babi'],
+          ['皿', 'さら', 'Piring'],
+          ['お湯', 'おゆ', 'Air panas'],
+          ['調理方法', 'ちょうりほうほう', 'Cara memasak'],
+          ['甘い', 'あまい', 'Manis'],
+          ['辛い', 'からい', 'Pedas'],
+          ['数字', 'すうじ', 'Angka, bilangan'],
+          ['机', 'つくえ', 'Meja'],
+          ['都合', 'つごう', 'Keadaan'],
+          ['用事', 'ようじ', 'Keperluan'],
+          ['氏名', 'しめい', 'Nama lengkap'],
+          ['理由', 'りゆう', 'Alasan'],
+          ['別に', 'べつに', 'Beda-beda, tidak juga'],
+          ['連絡先', 'れんらくさき', 'Kontak yang dihubungi'],
+          ['吸います', 'すいます', 'Menghisap'],
+          ['取ります', 'とります', 'Mengambil'],
+          ['伝えます', 'つたえます', 'Menyampaikan'],
+          ['熱', 'ねつ', 'Demam'],
+          ['薬', 'くすり', 'Obat'],
+          ['医者', 'いしゃ', 'Dokter'],
+          ['~才', '~さい', 'Umur ~'],
+          ['眠い', 'ねむい', 'Mengantuk'],
+          ['記入します', 'きにゅうします', 'Mengisi di kertas'],
+          ['顔', 'かお', 'Wajah'],
+          ['泣きます', 'なきます', 'Menangis'],
+          ['会計', 'かいけい', 'Pembayaran'],
+          ['電話番号', 'でんわばんごう', 'Nomor telepon'],
+          ['牛乳', 'ぎゅうにゅう', 'Susu sapi'],
+          ['禁煙', 'きんえん', 'Larangan merokok'],
+          ['自由', 'じゆう', 'Bebas'],
+          ['切ります', 'きります', 'Memotong'],
+          ['焼きます', 'やきます', 'Memanggang'],
+          ['旅館', 'りょかん', 'Penginapan Jepang'],
+          ['遊びます', 'あそびます', 'Bermain'],
+          ['調べます', 'しらべます', 'Memeriksa'],
+          ['事故', 'じこ', 'Kecelakaan'],
+          ['故障', 'こしょう', 'Kerusakan'],
+          ['指定席', 'していせき', 'Tempat duduk ditetapkan'],
+          ['光ります', 'ひかります', 'Bercahaya, bersinar'],
+          ['お知らせ', 'おしらせ', 'Pengumuman'],
+          ['水道', 'すいどう', 'Ledeng, saluran air'],
+          ['工事', 'こうじ', 'Konstruksi']
+        ]
+      },
+      {
+        id: 14,
+        title: 'Bab 14',
+        topic: 'Kondisi, Produksi, Toko, Pajak, Perpustakaan & Jenis',
+        data: [
+          ['場合', 'ばあい', 'Kesempatan, situasi'],
+          ['条件', 'じょうけん', 'Syarat-syarat, kondisi'],
+          ['開きます', 'ひらきます', 'Membuka'],
+          ['生産します', 'せいさんします', 'Memproduksi'],
+          ['体験', 'たいけん', 'Percobaan, pengalaman'],
+          ['国際交流', 'こくさいこうりゅう', 'Pertukaran internasional'],
+          ['申し込みます', 'もうしこみます', 'Melamar, mendaftar'],
+          ['昨年', 'さくねん', 'Tahun lalu'],
+          ['毎年', 'まいとし', 'Setiap tahun'],
+          ['袋', 'ふくろ', 'Kantong plastik'],
+          ['店長', 'てんちょう', 'Manajer toko'],
+          ['全員', 'ぜんいん', 'Semuanya'],
+          ['習慣', 'しゅうかん', 'Kebiasaan'],
+          ['普通', 'ふつう', 'Biasa'],
+          ['暗い', 'くらい', 'Gelap'],
+          ['怒ります', 'おこります', 'Marah'],
+          ['入院します', 'にゅういんします', 'Masuk rumah sakit'],
+          ['退院します', 'たいいんします', 'Keluar rumah sakit'],
+          ['急に', 'きゅうに', 'Tiba-tiba'],
+          ['営業します', 'えいぎょうします', 'Beroperasi, usaha'],
+          ['案内します', 'あんないします', 'Memandu'],
+          ['値段', 'ねだん', 'Harga'],
+          ['価格', 'かかく', 'Harga (resmi)'],
+          ['消費税', 'しょうひぜい', 'Pajak konsumen'],
+          ['税別', 'ぜいべつ', 'Belum termasuk pajak'],
+          ['図書館', 'としょかん', 'Perpustakaan'],
+          ['開きます', 'あきます', 'Terbuka'],
+          ['閉まります', 'しまります', 'Tertutup'],
+          ['利用します', 'りようします', 'Menggunakan'],
+          ['窓口', 'まどぐち', 'Loket, jendela'],
+          ['郵便局', 'ゆうびんきょく', 'Kantor pos'],
+          ['近所', 'きんじょ', 'Tetangga'],
+          ['自動', 'じどう', 'Otomatis'],
+          ['危険', 'きけん', 'Bahaya'],
+          ['~種類', '~しゅるい', '~ macam, jenis']
+        ]
+      },
+      {
+        id: 15,
+        title: 'Bab 15',
+        topic: 'Lingkungan, Bencana, Pelajaran & Kehidupan',
+        data: [
+          ['消します', 'けします', 'Memadamkan, mematikan'],
+          ['捨てます', 'すてます', 'Membuang'],
+          ['分けます', 'わけます', 'Membagi'],
+          ['燃えます', 'もえます', 'Terbakar'],
+          ['設定します', 'せっていします', 'Mengeset, menyeting'],
+          ['地震', 'じしん', 'Gempa'],
+          ['台風', 'たいふう', 'Angin topan'],
+          ['声', 'こえ', 'Suara (benda hidup)'],
+          ['大切な', 'たいせつな', 'Penting'],
+          ['進みます', 'すすみます', 'Maju, berkembang'],
+          ['授業', 'じゅぎょう', 'Pelajaran'],
+          ['大変な', 'たいへんな', 'Berat (perasaan)'],
+          ['困ります', 'こまります', 'Susah, repot'],
+          ['違います', 'ちがいます', 'Salah, berbeda'],
+          ['慣れます', 'なれます', 'Terbiasa'],
+          ['増えます', 'ふえます', 'Bertambah'],
+          ['笑います', 'わらいます', 'Tertawa'],
+          ['苦労します', 'くろうします', 'Bersusah payah'],
+          ['希望', 'きぼう', 'Harapan, keinginan'],
+          ['特に', 'とくに', 'Terutama'],
+          ['建てます', 'たてます', 'Mendirikan'],
+          ['続けます', 'つづけます', 'Melanjutkan'],
+          ['役に立ちます', 'やくにたちます', 'Bermanfaat']
+        ]
+      }
+    ];
+
+    // ==================== LOGIKA SMART DISTRACTOR & KATEGORI ====================
+    const SPECIAL_SUFFIXES = [
+      'ようび', 'がっこう', 'ぶつかん', 'しょく', 'りょう', 'じょう', 'きょく', 'ばんごう',
+      'します', 'います', 'きます', 'みます', 'ります', 'ひます', 'びます', 'ぎます', 'ちます', 'にます', 'めます', 'れます', 'ます',
+      'ぐち', 'えん', 'ご', 'じん', 'にん', 'こう', 'いん', 'しつ', 'でん', 'てん', 'しゃ', 'ねん', 'がつ', 'にち', 'かい', 'い'
+    ];
+
+    function detectSuffix(furigana) {
+      for (const suf of SPECIAL_SUFFIXES) {
+        if (furigana.endsWith(suf) && furigana.length > suf.length) {
+          return suf;
+        }
+      }
+      return '';
+    }
+
+    function detectCategory(item) {
+      const { kanji, furigana } = item;
+      if (furigana.endsWith('ようび')) return 'hari';
+      if (['一','二','三','四','五','六','七','八','九','十','百','千','万','~円','百円','千円','一万円'].includes(kanji)) return 'angka_uang';
+      if (['東','西','南','北','東口','西口','南口','北口','右','左','上','下','横','近い','遠い'].includes(kanji)) return 'arah';
+      if (['~時','~分','~半','~年','~月','~日','朝','昼','夜','時間','昨日','明日','毎日','毎朝','今週','先週','来週','今月','今年','去年','来年','昨年','毎年','正月','年末','年始','最近','予定','夕方'].includes(kanji)) return 'waktu';
+      if (['父','母','子供','男','女','人','お父さん','お母さん','兄','お兄さん','姉','お姉さん','弟','妹','家族','両親','親','友達','親友','恋人','大人','夫','妻','店員','先生','学生','医者','歌手','選手','画家','作家','客','お客様','参加者'].includes(kanji)) return 'keluarga_orang';
+      if (['春','夏','秋','冬','季節','天気','晴れ','雨','雪','雲','風','空','花','海','山','川','木','森','島','自然','地震','台風','日'].includes(kanji)) return 'alam_cuaca';
+      if (['赤い','青い','黒い','白い','色'].includes(kanji)) return 'warna';
+      if (['魚','肉','卵','水','料理','野菜','牛肉','豚肉','ご飯','塩','米','牛乳','食べ物','飲み物','お茶','お酒','お湯','洋食','和食','朝食','昼食','夕食','外食','定食','味','甘い','辛い'].includes(kanji)) return 'makanan';
+      if (['学校','小学校','中学校','高校','大学','駅','空港','店','会社','本社','支社','病院','公園','図書館','郵便局','博物館','神社','お寺','食堂','銀行','教室','会議室','職場','温泉','旅館','本屋','会場','広場','観光地','サッカー場','庭'].includes(kanji)) return 'tempat';
+      if (['日本','東京','京都','国','外国','海外','日本語','英語','中国語','世界'].includes(kanji)) return 'negara_bahasa';
+      if (['体','頭','目','口','耳','手','足','顔','声','病気','熱','薬','健康','心'].includes(kanji)) return 'tubuh_kesehatan';
+      if (furigana.endsWith('ます')) return 'kata_kerja';
+      if (furigana.endsWith('い') || ['元気','便利','不便','静か','親切','自由','普通','大切な','大変な','安全','危険','無料','上手','苦手','特別','有名','好き','同じ','必要'].includes(kanji)) return 'kata_sifat';
+      return 'umum_bab_' + item.chapter;
+    }
+
+    // Konversi RAW_CHAPTERS menjadi array objek terstruktur lengkap
+    const CHAPTERS = RAW_CHAPTERS.map(ch => ({
+      id: ch.id,
+      title: ch.title,
+      topic: ch.topic,
+      items: ch.data.map(([kanji, furigana, meaning]) => {
+        const item = { kanji, furigana, meaning, chapter: ch.id };
+        item.category = detectCategory(item);
+        return item;
+      })
+    }));
+
+    const ALL_ITEMS = CHAPTERS.flatMap(ch => ch.items);
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getSmartDistractors(targetItem, qType) {
+      const others = ALL_ITEMS.filter(x => x.kanji !== targetItem.kanji);
+
+      if (qType === 'furigana') {
+        const suf = detectSuffix(targetItem.furigana);
+        let candidates = [];
+        if (suf) {
+          candidates = others.filter(x => x.furigana.endsWith(suf));
+        }
+        if (candidates.length < 3) {
+          const sameCat = others.filter(x => x.category === targetItem.category && !candidates.includes(x));
+          candidates = candidates.concat(shuffle(sameCat));
+        }
+        if (candidates.length < 3) {
+          const byLen = others
+            .filter(x => !candidates.includes(x))
+            .sort((a, b) =>
+              Math.abs(a.furigana.length - targetItem.furigana.length) -
+              Math.abs(b.furigana.length - targetItem.furigana.length)
+            );
+          candidates = candidates.concat(byLen.slice(0, 15));
+        }
+        const unique = [];
+        const seen = new Set([targetItem.furigana]);
+        for (const c of shuffle(candidates)) {
+          if (!seen.has(c.furigana)) {
+            seen.add(c.furigana);
+            unique.push(c);
+          }
+          if (unique.length === 3) break;
+        }
+        return unique;
+      } else {
+        let candidates = others.filter(x => x.category === targetItem.category);
+        if (candidates.length < 3) {
+          const sameChapter = others.filter(x => x.chapter === targetItem.chapter && !candidates.includes(x));
+          candidates = candidates.concat(shuffle(sameChapter));
+        }
+        if (candidates.length < 3) {
+          candidates = candidates.concat(others.filter(x => !candidates.includes(x)));
+        }
+        const unique = [];
+        const seen = new Set([targetItem.meaning.toLowerCase()]);
+        for (const c of shuffle(candidates)) {
+          const key = c.meaning.toLowerCase();
+          if (!seen.has(key)) {
+            seen.add(key);
+            unique.push(c);
+          }
+          if (unique.length === 3) break;
+        }
+        return unique;
+      }
+    }
+
+    // ==================== STATE APLIKASI ====================
+    const state = {
+      currentChapterId: null,
+      questions: [],
+      currentIndex: 0,
+      score: 0,
+      wrongItems: [],
+      answered: false
+    };
+
+    // ==================== KONVERSI HIRAGANA -> ROMAJI ====================
+    const HIRA_TO_ROMA = {
+      'きゃ':'kya','きゅ':'kyu','きょ':'kyo','しゃ':'sha','しゅ':'shu','しょ':'sho',
+      'ちゃ':'cha','ちゅ':'chu','ちょ':'cho','にゃ':'nya','にゅ':'nyu','にょ':'nyo',
+      'ひゃ':'hya','ひゅ':'hyu','ひょ':'hyo','みゃ':'mya','みゅ':'myu','みょ':'myo',
+      'りゃ':'rya','りゅ':'ryu','りょ':'ryo','ぎゃ':'gya','ぎゅ':'gyu','ぎょ':'gyo',
+      'じゃ':'ja','じゅ':'ju','じょ':'jo','びゃ':'bya','びゅ':'byu','びょ':'byo',
+      'ぴゃ':'pya','ぴゅ':'pyu','ぴょ':'pyo',
+      'あ':'a','い':'i','う':'u','え':'e','お':'o',
+      'か':'ka','き':'ki','く':'ku','け':'ke','こ':'ko',
+      'さ':'sa','し':'shi','す':'su','せ':'se','そ':'so',
+      'た':'ta','ち':'chi','つ':'tsu','て':'te','と':'to',
+      'な':'na','に':'ni','ぬ':'nu','ね':'ne','の':'no',
+      'は':'ha','ひ':'hi','ふ':'fu','へ':'he','ほ':'ho',
+      'ま':'ma','み':'mi','む':'mu','め':'me','も':'mo',
+      'や':'ya','ゆ':'yu','よ':'yo',
+      'ら':'ra','り':'ri','る':'ru','れ':'re','ろ':'ro',
+      'わ':'wa','を':'wo','ん':'n',
+      'が':'ga','ぎ':'gi','ぐ':'gu','げ':'ge','ご':'go',
+      'ざ':'za','じ':'ji','ず':'zu','ぜ':'ze','ぞ':'zo',
+      'だ':'da','ぢ':'ji','づ':'zu','で':'de','ど':'do',
+      'ば':'ba','び':'bi','ぶ':'bu','べ':'be','ぼ':'bo',
+      'ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po',
+      'ぁ':'a','ぃ':'i','ぅ':'u','ぇ':'e','ぉ':'o'
+    };
+
+    function hiraganaToRomaji(str) {
+      let res = '';
+      for (let i = 0; i < str.length; i++) {
+        const two = str.slice(i, i + 2);
+        const one = str[i];
+        if (one === 'っ') {
+          const nextTwo = str.slice(i + 1, i + 3);
+          const nextOne = str[i + 1];
+          const nextRoma = HIRA_TO_ROMA[nextTwo] || HIRA_TO_ROMA[nextOne] || '';
+          if (nextRoma) res += nextRoma[0];
+          continue;
+        }
+        if (HIRA_TO_ROMA[two]) {
+          res += HIRA_TO_ROMA[two];
+          i++;
+        } else if (HIRA_TO_ROMA[one]) {
+          res += HIRA_TO_ROMA[one];
+        } else {
+          res += one;
+        }
+      }
+      return res;
+    }
+
+    function normalizeText(str) {
+      return (str || '').toLowerCase().trim().replace(/[\s~〜]+/g, '');
+    }
+
+    function isFuriganaMatch(input, targetHira) {
+      const cleanIn = normalizeText(input);
+      const cleanHira = normalizeText(targetHira);
+      if (!cleanIn) return false;
+      if (cleanIn === cleanHira) return true;
+      const targetRoma = normalizeText(hiraganaToRomaji(cleanHira));
+      if (cleanIn === targetRoma) return true;
+      const altIn = cleanIn.replace(/si/g,'shi').replace(/ti/g,'chi').replace(/tu/g,'tsu').replace(/zi/g,'ji').replace(/hu/g,'fu');
+      return altIn === targetRoma;
+    }
+
+    // ==================== NAVIGASI & RENDER HOME ====================
+    function showView(viewId) {
+      ['homeView', 'quizView', 'resultView', 'flashcardView'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', id !== viewId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      showView('homeView');
+    }
+
+    function renderHome() {
+      document.getElementById('totalKanjiLabel').textContent =
+        `Menguji hafalan seluruh ${ALL_ITEMS.length} kosakata kanji dari Bab 1 sampai Bab 15 secara acak.`;
+
+      const grid = document.getElementById('chapterGrid');
+      grid.innerHTML = CHAPTERS.map(ch => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:border-indigo-400 dark:hover:border-indigo-600 transition flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 text-xs font-bold">${ch.title} (${ch.items.length})</span>
+              <span class="text-xs font-semibold text-slate-400">${ch.items.length} Kanji</span>
+            </div>
+            <h4 class="font-bold text-slate-900 dark:text-white text-sm leading-snug">${ch.topic}</h4>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="startQuiz(${ch.id})" class="flex-1 py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm transition active:scale-95">
+              Mulai Kuis
+            </button>
+            <button type="button" onclick="openFlashcards(${ch.id})" class="py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm transition" title="Lihat Daftar Kanji">
+              🗂️ Flashcard
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== TEMA GELAP / TERANG ====================
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeToggle').textContent = isDark ? '☀️' : '🌙';
+      try { localStorage.setItem('kanji_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    // ==================== LOGIKA KUIS ====================
+    function startQuiz(chapterId) {
+      state.currentChapterId = chapterId;
+      state.currentIndex = 0;
+      state.score = 0;
+      state.wrongItems = [];
+      state.answered = false;
+
+      const pool = chapterId === 'all'
+        ? ALL_ITEMS
+        : CHAPTERS.find(c => c.id === chapterId).items;
+
+      const countSetting = document.getElementById('questionCountSelect').value;
+      const typeSetting = document.getElementById('quizTypeSelect').value;
+
+      let questionSpecs = [];
+      if (typeSetting === 'mcq_both') {
+        pool.forEach(item => {
+          questionSpecs.push({ item, mode: 'mcq', qType: 'furigana' });
+          questionSpecs.push({ item, mode: 'mcq', qType: 'meaning' });
+        });
+      } else if (typeSetting === 'mcq_furigana') {
+        pool.forEach(item => questionSpecs.push({ item, mode: 'mcq', qType: 'furigana' }));
+      } else if (typeSetting === 'mcq_meaning') {
+        pool.forEach(item => questionSpecs.push({ item, mode: 'mcq', qType: 'meaning' }));
+      } else if (typeSetting === 'typing') {
+        pool.forEach(item => questionSpecs.push({ item, mode: 'typing', qType: 'furigana' }));
+      } else {
+        shuffle(pool).forEach((item, idx) => {
+          if (idx % 3 === 0) questionSpecs.push({ item, mode: 'mcq', qType: 'furigana' });
+          else if (idx % 3 === 1) questionSpecs.push({ item, mode: 'mcq', qType: 'meaning' });
+          else questionSpecs.push({ item, mode: 'typing', qType: 'furigana' });
+        });
+      }
+
+      let selected = shuffle(questionSpecs);
+      if (countSetting !== 'all') {
+        selected = selected.slice(0, Math.min(parseInt(countSetting, 10), selected.length));
+      }
+
+      state.questions = selected.map(spec => {
+        if (spec.mode === 'mcq') {
+          const distractors = getSmartDistractors(spec.item, spec.qType);
+          const options = shuffle([spec.item, ...distractors]);
+          return { ...spec, options };
+        }
+        return { ...spec, options: [] };
+      });
+
+      const titleText = chapterId === 'all'
+        ? 'Gabung Semua Bab (Mode Ujian)'
+        : `${CHAPTERS.find(c => c.id === chapterId).title} — ${CHAPTERS.find(c => c.id === chapterId).topic}`;
+      document.getElementById('quizChapterTitle').textContent = titleText;
+      document.getElementById('liveScore').textContent = '0';
+
+      showView('quizView');
+      renderQuestion();
+    }
+
+    function repeatCurrentChapter() {
+      startQuiz(state.currentChapterId);
+    }
+
+    function renderQuestion() {
+      state.answered = false;
+      const q = state.questions[state.currentIndex];
+      const total = state.questions.length;
+
+      document.getElementById('quizProgressText').textContent = `Soal ${state.currentIndex + 1} dari ${total}`;
+      document.getElementById('progressBar').style.width = `${(state.currentIndex / total) * 100}%`;
+      document.getElementById('questionKanji').textContent = q.item.kanji;
+
+      document.getElementById('feedbackBox').classList.add('hidden');
+
+      const mcqContainer = document.getElementById('mcqContainer');
+      const typingForm = document.getElementById('typingForm');
+      const badge = document.getElementById('questionTypeBadge');
+      const instr = document.getElementById('questionInstruction');
+
+      if (q.mode === 'mcq') {
+        const isFuri = q.qType === 'furigana';
+        badge.textContent = isFuri ? 'Pilihan Ganda • Tebak Furigana' : 'Pilihan Ganda • Tebak Arti';
+        badge.className = isFuri
+          ? 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300 mb-3'
+          : 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 mb-3';
+        instr.textContent = isFuri
+          ? 'Pilih cara baca (Furigana) yang tepat untuk Kanji di bawah ini!'
+          : 'Pilih arti Bahasa Indonesia yang tepat untuk Kanji di bawah ini!';
+        mcqContainer.classList.remove('hidden');
+        typingForm.classList.add('hidden');
+
+        const labels = ['A', 'B', 'C', 'D'];
+        mcqContainer.innerHTML = q.options.map((opt, i) => `
+          <button
+            type="button"
+            onclick="submitMcqAnswer(${i})"
+            class="mcq-btn text-left p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-indigo-500 hover:bg-indigo-50/60 dark:hover:bg-indigo-950/40 transition flex items-center gap-3"
+          >
+            <span class="w-8 h-8 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center font-bold text-xs shrink-0">
+              ${labels[i]}
+            </span>
+            <div class="${isFuri ? 'font-jp font-bold text-xl text-slate-900 dark:text-white' : 'font-semibold text-base text-slate-800 dark:text-slate-100'}">
+              ${isFuri ? opt.furigana : opt.meaning}
+            </div>
+          </button>
+        `).join('');
+      } else {
+        badge.textContent = 'Isian Mengetik';
+        badge.className = 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 mb-3';
+        instr.textContent = 'Ketik Furigana (Hiragana atau Romaji) dari Kanji di bawah ini!';
+        mcqContainer.classList.add('hidden');
+        typingForm.classList.remove('hidden');
+
+        const fInput = document.getElementById('inputFurigana');
+        const mInput = document.getElementById('inputMeaning');
+        fInput.value = '';
+        mInput.value = '';
+        fInput.disabled = false;
+        mInput.disabled = false;
+        document.getElementById('checkTypingBtn').classList.remove('hidden');
+        setTimeout(() => fInput.focus(), 50);
+      }
+    }
+
+    function submitMcqAnswer(selectedIndex) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const q = state.questions[state.currentIndex];
+      const chosen = q.options[selectedIndex];
+      const isCorrect = chosen.kanji === q.item.kanji && chosen.furigana === q.item.furigana;
+
+      const buttons = document.querySelectorAll('.mcq-btn');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        const opt = q.options[idx];
+        if (opt.kanji === q.item.kanji && opt.furigana === q.item.furigana) {
+          btn.className = 'mcq-btn text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 flex items-center gap-3';
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.className = 'mcq-btn text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/60 flex items-center gap-3';
+        } else {
+          btn.classList.add('opacity-50');
+        }
+      });
+
+      const userAnsText = q.qType === 'furigana' ? chosen.furigana : chosen.meaning;
+      showFeedback(isCorrect, userAnsText, q.item);
+    }
+
+    function submitTypingAnswer(event) {
+      event.preventDefault();
+      if (state.answered) {
+        nextQuestion();
+        return;
+      }
+
+      const fInput = document.getElementById('inputFurigana');
+      const mInput = document.getElementById('inputMeaning');
+      const userFuri = fInput.value.trim();
+      const userMean = mInput.value.trim();
+
+      if (!userFuri) {
+        fInput.focus();
+        return;
+      }
+
+      state.answered = true;
+      fInput.disabled = true;
+      mInput.disabled = true;
+      document.getElementById('checkTypingBtn').classList.add('hidden');
+
+      const q = state.questions[state.currentIndex];
+      const isCorrect = isFuriganaMatch(userFuri, q.item.furigana);
+      const userAnsText = userMean ? `${userFuri} (Arti: ${userMean})` : userFuri;
+
+      showFeedback(isCorrect, userAnsText, q.item);
+    }
+
+    function showFeedback(isCorrect, userAnswerText, item) {
+      const box = document.getElementById('feedbackBox');
+      const icon = document.getElementById('feedbackIcon');
+      const title = document.getElementById('feedbackTitle');
+      const userAnsEl = document.getElementById('feedbackUserAnswer');
+      const correctAnsEl = document.getElementById('feedbackCorrectAnswer');
+      const nextBtn = document.getElementById('nextBtn');
+
+      box.classList.remove('hidden');
+
+      const romaji = hiraganaToRomaji(item.furigana);
+      if (isCorrect) {
+        state.score++;
+        document.getElementById('liveScore').textContent = state.score;
+        box.className = 'mt-6 rounded-2xl p-5 border-2 border-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-100 fade-in';
+        icon.textContent = '✅';
+        title.textContent = 'Hebat! Jawabanmu Benar!';
+        userAnsEl.textContent = `Jawaban kamu: ${userAnswerText}`;
+        correctAnsEl.innerHTML = `<span class="font-jp font-bold text-base">${item.kanji}</span> • <span class="font-jp font-semibold">${item.furigana}</span> (${romaji}) — <strong>${item.meaning}</strong>`;
+        nextBtn.className = 'mt-4 w-full py-3 rounded-xl font-bold text-sm text-white bg-emerald-600 hover:bg-emerald-700 transition active:scale-95 shadow-sm';
+      } else {
+        state.wrongItems.push({ item, userAnswer: userAnswerText });
+        box.className = 'mt-6 rounded-2xl p-5 border-2 border-rose-400 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-100 fade-in';
+        icon.textContent = '❌';
+        title.textContent = 'Kurang Tepat! Ini Koreksinya:';
+        userAnsEl.innerHTML = `Jawaban kamu: <span class="line-through font-semibold">${userAnswerText}</span>`;
+        correctAnsEl.innerHTML = `Jawaban benar: <span class="font-jp font-bold text-base">${item.kanji}</span> • <span class="font-jp font-bold">${item.furigana}</span> (${romaji}) — <strong>${item.meaning}</strong>`;
+        nextBtn.className = 'mt-4 w-full py-3 rounded-xl font-bold text-sm text-white bg-rose-600 hover:bg-rose-700 transition active:scale-95 shadow-sm';
+      }
+
+      const isLast = state.currentIndex === state.questions.length - 1;
+      nextBtn.textContent = isLast ? 'Lihat Hasil Akhir →' : 'Soal Berikutnya →';
+      nextBtn.focus();
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      document.getElementById('progressBar').style.width = '100%';
+      const total = state.questions.length;
+      const pct = Math.round((state.score / total) * 100);
+
+      document.getElementById('finalScoreText').textContent = `${state.score}/${total}`;
+      document.getElementById('finalPercentText').textContent = `${pct}%`;
+      document.getElementById('finalWrongText').textContent = `${state.wrongItems.length}`;
+
+      const chTitle = state.currentChapterId === 'all'
+        ? 'Gabung Semua Bab (Mode Ujian)'
+        : CHAPTERS.find(c => c.id === state.currentChapterId).title;
+      document.getElementById('resultSubtitle').textContent = chTitle;
+
+      const emojiEl = document.getElementById('resultEmoji');
+      if (pct >= 90) emojiEl.textContent = '🏆';
+      else if (pct >= 70) emojiEl.textContent = '🎉';
+      else if (pct >= 50) emojiEl.textContent = '👍';
+      else emojiEl.textContent = '💪';
+
+      const wrongSection = document.getElementById('wrongListSection');
+      const wrongContainer = document.getElementById('wrongListContainer');
+      if (state.wrongItems.length > 0) {
+        wrongSection.classList.remove('hidden');
+        wrongContainer.innerHTML = state.wrongItems.map(w => `
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <span class="font-jp text-2xl font-bold text-slate-900 dark:text-white mr-2">${w.item.kanji}</span>
+              <span class="font-jp font-semibold text-indigo-600 dark:text-indigo-400 mr-2">${w.item.furigana}</span>
+              <span class="text-sm text-slate-700 dark:text-slate-300">— ${w.item.meaning}</span>
+            </div>
+            <span class="text-xs text-rose-600 dark:text-rose-400">Jawabanmu: <span class="line-through">${w.userAnswer}</span></span>
+          </div>
+        `).join('');
+      } else {
+        wrongSection.classList.add('hidden');
+      }
+
+      showView('resultView');
+    }
+
+    // ==================== FLASHCARD ====================
+    let flashcardChapterId = 1;
+
+    function openFlashcards(chapterId) {
+      flashcardChapterId = chapterId;
+      const ch = CHAPTERS.find(c => c.id === chapterId);
+      document.getElementById('fcChapterTitle').textContent = `Flashcard ${ch.title}: ${ch.topic}`;
+      document.getElementById('fcCountText').textContent = `${ch.items.length} Kanji • Ketuk kartu untuk membalik`;
+
+      const grid = document.getElementById('flashcardGrid');
+      grid.innerHTML = ch.items.map(item => `
+        <button type="button" onclick="this.classList.toggle('flipped')" class="flashcard h-32 w-full perspective cursor-pointer text-left">
+          <div class="flashcard-inner relative w-full h-full">
+            <div class="flashcard-front absolute inset-0 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col items-center justify-center p-3 hover:border-indigo-400 transition">
+              <span class="font-jp text-3xl font-black text-slate-900 dark:text-white">${item.kanji}</span>
+              <span class="text-[10px] text-slate-400 mt-2">Ketuk untuk balik</span>
+            </div>
+            <div class="flashcard-back absolute inset-0 rounded-2xl bg-indigo-600 text-white shadow-sm flex flex-col items-center justify-center p-3 text-center">
+              <span class="font-jp text-lg font-bold">${item.furigana}</span>
+              <span class="text-xs text-indigo-100 mt-0.5">${hiraganaToRomaji(item.furigana)}</span>
+              <span class="text-sm font-semibold mt-1.5 leading-tight">${item.meaning}</span>
+            </div>
+          </div>
+        </button>
+      `).join('');
+
+      showView('flashcardView');
+    }
+
+    function startQuizFromFlashcard() {
+      startQuiz(flashcardChapterId);
+    }
+
+    // ==================== EVENT LISTENER GLOBAL ====================
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && state.answered && !document.getElementById('quizView').classList.contains('hidden')) {
+        nextQuestion();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (localStorage.getItem('kanji_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.getElementById('themeToggle').textContent = '☀️';
+        }
+      } catch (e) {}
+      renderHome();
+    });
+  </script>
+</body>
+</html>
